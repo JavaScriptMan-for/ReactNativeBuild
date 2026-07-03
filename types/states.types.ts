@@ -1,7 +1,6 @@
 import { IAuthData } from "./auth_data.type"
 import { Muscles, Place, ImageKey, Options } from "../objects/exercise"
 
-type MaybeNumbers = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10
 
 type Exercise = {
     name: string,
@@ -26,13 +25,13 @@ export interface SearchStateType {
     search_string: string,
     desired_muscles: Muscles[] | null,
     desired_place: Place | null,
-    desired_difficulty_start: MaybeNumbers | null,
-    desired_difficulty_end: MaybeNumbers | null,
+    desired_difficulty_start: number | undefined,
+    desired_difficulty_end: number | undefined,
 
-    desired_onMass_start: MaybeNumbers | null,
-    desired_onMass_end: MaybeNumbers | null,
-    desired_endurance_start: MaybeNumbers | null,
-    desired_endurance_end: MaybeNumbers | null,
+    desired_onMass_start: number | undefined,
+    desired_onMass_end: number | undefined,
+    desired_endurance_start: number | undefined,
+    desired_endurance_end: number | undefined,
 
     filtered_workouts: Exercise[]
 }

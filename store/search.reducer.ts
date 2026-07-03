@@ -1,17 +1,17 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { SearchStateType } from "../types/states.types";
-import { Muscles, workouts } from "../objects/exercise";
+import { Muscles, Place, workouts } from "../objects/exercise";
 
 const initialState: SearchStateType = {
   search_string: "",
   desired_muscles: null,
   desired_place: null,
-  desired_difficulty_start: null,
-  desired_difficulty_end: null,
-  desired_onMass_start: null,
-  desired_onMass_end: null,
-  desired_endurance_start: null,
-  desired_endurance_end: null,
+  desired_difficulty_start: undefined,
+  desired_difficulty_end: undefined,
+  desired_onMass_start: undefined,
+  desired_onMass_end: undefined,
+  desired_endurance_start: undefined,
+  desired_endurance_end: undefined,
 
   filtered_workouts: workouts,
 };
@@ -20,12 +20,59 @@ const search = createSlice({
   name: "search",
   initialState,
   reducers: {
-    setSearchString(state, actions: PayloadAction<string>) {
-      state.search_string = actions.payload;
+    setSearchString(state, action: PayloadAction<string>) {
+      state.search_string = action.payload;
     },
-    setDesiredMuscles(state, actions: PayloadAction<Muscles[]>) {
-        state.desired_muscles = actions.payload
+    setDesiredMuscles(state, action: PayloadAction<Muscles[]>) {
+        state.desired_muscles = action.payload
     },
+    setDesiredPlace(state, action: PayloadAction<Place | null>) {
+      state.desired_place = action.payload
+    },
+
+    setDesiredDifficultyStart(state, actions: PayloadAction<string>) {
+      let start = Number(actions.payload)
+
+      if(start && start < 1) start = 1
+
+      state.desired_difficulty_start = start;
+    },
+    setDesiredDifficultyEnd(state, actions: PayloadAction<string>) {
+      let end = Number(actions.payload)
+
+      if(end && end < 1) end = 1
+
+      state.desired_difficulty_end = end;
+    },
+    setDesiredOnMassStart(state, actions: PayloadAction<string>) {
+      let start = Number(actions.payload)
+
+      if(start && start < 1) start = 1
+
+      state.desired_onMass_start = start;
+    },
+    setDesiredOnMassEnd(state, actions: PayloadAction<string>) {
+      let end = Number(actions.payload)
+
+      if(end && end < 1) end = 1
+
+      state.desired_onMass_end = end;
+    },
+    setDesiredEnduranceStart(state, actions: PayloadAction<string>) {
+      let start = Number(actions.payload)
+
+      if(start && start < 1) start = 1
+
+      state.desired_endurance_start = start;
+    },
+    setDesiredEnduranceEnd(state, actions: PayloadAction<string>) {
+      let end = Number(actions.payload)
+
+      if(end && end < 1) end = 1
+
+      state.desired_endurance_end = end;
+    },
+
     fullFilterExercises(state) {
       //Если фильтры отсутствуют, то возвращаем для state.filtered_workouts начальное значение
       const necessaryKeys = Object.keys(state).filter(
@@ -55,7 +102,7 @@ const search = createSlice({
       }
       //Сложность
       let difficulty_ds = state.desired_difficulty_start;
-      let difficulty_de = state.desired_endurance_end;
+      let difficulty_de = state.desired_difficulty_end;
 
       if (!difficulty_ds) difficulty_ds = 1;
       if (!difficulty_de) difficulty_de = 10;
@@ -96,5 +143,5 @@ const search = createSlice({
   },
 });
 
-export const { setSearchString, fullFilterExercises } = search.actions;
+export const { setSearchString, fullFilterExercises, setDesiredMuscles, setDesiredPlace, setDesiredDifficultyStart, setDesiredDifficultyEnd, setDesiredOnMassStart, setDesiredOnMassEnd, setDesiredEnduranceStart, setDesiredEnduranceEnd } = search.actions;
 export default search.reducer;

@@ -1,12 +1,11 @@
 import { FC,  ReactNode,  useMemo, useState, memo } from "react";
 import { Text, View, StyleSheet, Image, FlatList, TouchableOpacity } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import CircleIcon from "../../assets/icons/circle";
 
 
 import { workouts, images } from "../../objects/exercise";
-import { useAppSelector, useAppDispatch } from "../../store/store";
-import { fullFilterExercises } from "../../store/search.reducer";
+import { useAppSelector } from "../../store/store";
 import SearchExercises from "../../components/SearchExercises";
 
 const CreateCustomWorkout: FC = () => {
@@ -14,8 +13,8 @@ const CreateCustomWorkout: FC = () => {
   const filtered_workouts = useAppSelector(state => state.search.filtered_workouts)
 
   const [buttonIds, setButtonIds] = useState<number[]>([])
+  const insets = useSafeAreaInsets();
 
-  const workouts_memo = useMemo(() => workouts, [workouts]);
   const images_memo = useMemo(() => images, [images]);
   const colors = useMemo(() => ['rgb(40, 154, 37)', 'rgb(130, 0, 28)', 'rgb(20, 20, 20)', 'rgb(230, 216, 34)'], [])
 
@@ -37,8 +36,9 @@ const CreateCustomWorkout: FC = () => {
   }
 
   return (
-    <SafeAreaView>
+    <SafeAreaView style={buttonIds.length > 0 ? { paddingBottom: insets.bottom + 165 } : { paddingBottom: insets.bottom + 120 }}>
       <Text style={styles.appeal_text}>{auth_data?.name}, Вы можете создать свою тренировку</Text>
+      {filtered_workouts.length === 0 && <Text style={styles.not_found_text}>Ничего не найдено</Text> }
       <SearchExercises />
       <FlatList
         style={styles.container}
@@ -93,7 +93,6 @@ const CreateCustomWorkout: FC = () => {
           <Text style={styles.modal_count}>{buttonIds.length}</Text>
         </View>      
       </CustomModal>
-      {workouts_memo.length < 1 && <Text style={styles.not_found_text}>Ничего не найдено</Text>}
     </SafeAreaView>
   );
 };
@@ -138,10 +137,12 @@ interface CustomModalProps {
 }
 
 const CustomModal: FC<CustomModalProps> = ({ show, children }) => {
+  const insets = useSafeAreaInsets();
+
   return (
     <>
     { show &&
-    <View style={{ position: 'absolute', width: '100%', height: '100%', justifyContent: 'flex-end' }}>
+    <View style={{ position: 'absolute', width: '100%', height: '100%', justifyContent: 'flex-end', marginTop: insets.bottom + 72 }}>
     <View style={styles.modal}>
       { children }
     </View>
@@ -153,7 +154,7 @@ const CustomModal: FC<CustomModalProps> = ({ show, children }) => {
 
 const styles = StyleSheet.create({
   container: {
-    marginBottom: 100,
+    marginBottom: 0,
     backgroundColor: 'rgb(50, 50, 50)',
     paddingTop: 10,
     paddingBottom: 10,
@@ -266,12 +267,13 @@ const styles = StyleSheet.create({
     },
     not_found_text: {
       color: 'white',
-      marginTop: '80%',
-      marginLeft: '30%',
       textAlign: 'center',
       fontSize: 20,
       fontWeight: 600,
-      position: 'absolute' 
+      position: 'absolute',
+      alignSelf: 'center',
+      top: '58%',
+      zIndex: 2
       }
   });
 
