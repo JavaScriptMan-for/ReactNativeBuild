@@ -7,6 +7,7 @@ import Radio from "../components/Radio"
 
 import search_img from "../assets/icons/search.png"
 import { FiltersIcon } from "../assets/icons/filters";
+import { SortIcon } from "../assets/icons/sort";
 import { Muscles, workouts } from "../objects/exercise";
 
 const SearchExercises: FC = () => {
@@ -47,7 +48,16 @@ const SearchExercises: FC = () => {
                 <TextInput style={styles.search_input} value={search_string} onChangeText={(text) => dispatch(setSearchString(text))} placeholder="Найти упражнение из списка..."/>
                 <Image style={styles.search_icon} source={search_img}/>
             </View>
-            <Pressable onPress={() => setShowFilter(prev => !prev)}><FiltersIcon size={30}/></Pressable>
+            <View style={{ flexDirection: 'row', gap: 5, justifyContent: 'space-between' }}>
+                <Pressable onPress={() => setShowFilter(prev => !prev)} style={[styles.row_container, { alignItems: 'center' }]}>
+                    <Text style={{ fontSize: 20 }}>Фильтры</Text>
+                    <FiltersIcon size={30}/>
+                </Pressable>
+                <Pressable style={[styles.row_container, { alignItems: 'center' }]}>
+                    <Text style={{ fontSize: 20 }}>Сортировка</Text>
+                    <SortIcon size={30}/>
+                </Pressable>
+            </View>
         <Modal
          visible={showFilters}
          animationType="fade"
@@ -189,6 +199,10 @@ const styles = StyleSheet.create({
   scale_inputs: {
     width: 50,
     height: 50
+  },
+  row_container: {
+    flexDirection: 'row',
+    gap: 5
   }
 })
 

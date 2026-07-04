@@ -19,7 +19,8 @@ export interface AuthStateType {
 }
 export interface AppStateType {
     finalNumber: number | null,
-    auth_data: IAuthData | null
+    auth_data: IAuthData | null,
+    isOnline: boolean | null
 }
 export interface SearchStateType {
     search_string: string,

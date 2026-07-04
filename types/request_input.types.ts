@@ -14,6 +14,10 @@ export interface ICreateUserInput {
     purpose: 'plus' | 'minus',
     avatar: string | null
 }
+export interface IRefreshRequestInput {
+    refresh_token: string
+}
+
 export interface IResetCodeInput {
     email: string,
     action: 'register' | 'login'

@@ -1,5 +1,5 @@
 import { FC, useEffect, useState } from "react";
-import { useAppSelector } from "./store/store";
+import { useAppSelector, useAppDispatch } from "./store/store";
 
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -14,25 +14,29 @@ const RootStack = createNativeStackNavigator()
 import * as SecureStore from 'expo-secure-store';
 
 import { useFetch } from "./hooks/useFetch";
-import { useAppDispatch } from "./store/store";
+import { useCheckOnline } from "./hooks/useCheckOnline";
+
 import { setIsAuth } from "./store/auth.reducer";
-import { setAuthData } from "./store/app.reducer";
+import { setAuthData, setIsOnline } from "./store/app.reducer";
+import { IRefreshRequestInput } from "./types/request_input.types";
 import { IAuthRequestOutput } from "./types/request_output.types";
+
 
 
 const Navigation: FC = () => {
     const isAuth = useAppSelector(state => state.auth.isAuth)
     const dispatch = useAppDispatch()
 
+    const isOnline = useCheckOnline();
+
     const auth_fetch = useFetch<undefined, IAuthRequestOutput>('GET', 'auth')
-    const refresh_fetch = useFetch<{ refresh_token: string }, IAuthRequestOutput>('POST', 'refresh')
+    const refresh_fetch = useFetch<IRefreshRequestInput, IAuthRequestOutput>('POST', 'refresh')
 
     const [isLoading, setIsLoading] = useState<boolean | null>(null)
 
     const checkAuth = async () => {
       const access_token = await SecureStore.getItemAsync("access_token")
       const refresh_token = await SecureStore.getItemAsync('refresh_token')
-
 
       if(!access_token) {
         console.log("Access token отсутствует")
@@ -101,6 +105,9 @@ const Navigation: FC = () => {
         dispatch(setAuthData(r_2.res.auth_data))
       }    
     }
+    useEffect(() => {
+      dispatch(setIsOnline(isOnline))
+    }, [isOnline])
 
     useEffect(() => {
       checkAuth()
@@ -113,7 +120,7 @@ const Navigation: FC = () => {
     return (
     <NavigationContainer>
       <RootStack.Navigator screenOptions={{ headerShown: false }}>
-        { isLoading || isAuth === null ?
+        { isLoading || isAuth === null || !isOnline ?
         <RootStack.Screen name="loading" component={LoadingScreen} />
         :
         <>

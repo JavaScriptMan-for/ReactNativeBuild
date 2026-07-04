@@ -5,7 +5,8 @@ export interface Options {
 
 export type Muscles = 'верх груди' | 'центр груди' | 'низ груди'
  | 'широчайшие мышцы спины' | 'круглые мышцы спины' | 'трапеция'
- | 'бицепс' | 'трицепс' | 'предплечье' | 'передняя поверхность бедра' | 'задняя поверхность бедра' | 'икры'
+ | 'бицепс' | 'трицепс' | 'предплечье' | 'квадрицепс' | 'задняя поверхность бедра'
+ | 'икры' | 'ягодицы'
  | 'пресс' | 'поясница' | 'передние дельты'
  | 'задние дельты' | 'средние дельты'
 
@@ -16,9 +17,12 @@ export type ImageKey =
     | 'push'
     | 'thrust_up'
     | 'thrust_down'
-    | 'pull_ups';
+    | 'pull_ups'
+    | 'squat'
+    | 'jim_legs'
 
 export type Place = 'улица и зал' | 'зал'
+
 
 export class Exercise {
     private static lastId: number = 0;
@@ -120,7 +124,7 @@ const bars = new Exercise(
 );
 
 const push_workout = new Exercise(
-    "Жим сидя, толкая вперёд",
+    "Жим в хаммере",
     "push",
     "зал",
     ["верх груди", "центр груди"],
@@ -161,12 +165,28 @@ const pull_ups = new Exercise(
     { onMass: 5, onEndurance: 3 }
 );
 
+/**ноги */
+const squat = new Exercise(
+    "Присед",
+    "squat",
+    "зал",
+    ['квадрицепс', "ягодицы", "икры"],
+    8, { onMass: 8, onEndurance: 7 }
+)
+
+const jim_legs = new Exercise(
+    "Жим ногами",
+    "jim_legs",
+    "зал",
+    ["квадрицепс", "ягодицы", "задняя поверхность бедра", "икры"],
+    6, { onMass: 8, onEndurance: 5 }
+)
 
 
 export const workouts: Exercise[] = [
     jim, jim_dumbbells, bars, push_workout,
     thrust_up_block, thrust_down_block,
-    pull_ups
+    pull_ups, squat, jim_legs
 ]
 
 export const images: Record<ImageKey, any> = {
@@ -176,6 +196,8 @@ export const images: Record<ImageKey, any> = {
     push: require(`../assets/img/fallback.png`),
     thrust_up: require(`../assets/img/fallback.png`),
     thrust_down: require(`../assets/img/fallback.png`),
-    pull_ups: require(`../assets/img/fallback.png`)
+    pull_ups: require(`../assets/img/fallback.png`),
+    squat: require('../assets/img/fallback.png'),
+    jim_legs: require('../assets/img/fallback.png')
 };
 

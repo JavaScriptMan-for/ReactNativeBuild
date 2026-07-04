@@ -1,5 +1,6 @@
 import { FC,  ReactNode,  useMemo, useState, memo } from "react";
-import { Text, View, StyleSheet, Image, FlatList, TouchableOpacity } from "react-native";
+import { Text, View, StyleSheet, Image, FlatList, TouchableOpacity, Dimensions } from "react-native";
+import Button from "../../components/Button";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import CircleIcon from "../../assets/icons/circle";
 
@@ -33,6 +34,9 @@ const CreateCustomWorkout: FC = () => {
 
   const clear_exercises = () => {
     setButtonIds([])
+  }
+  const next = () => {
+
   }
 
   return (
@@ -91,6 +95,7 @@ const CreateCustomWorkout: FC = () => {
         <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
           <TouchableOpacity onPress={clear_exercises}><Text style={{fontWeight: 900}}>✕</Text></TouchableOpacity>
           <Text style={styles.modal_count}>{buttonIds.length}</Text>
+          <Button bgColor="rgb(40, 154, 37)" textSize={15} height={42} width={62} onClick={() => {}}>✓</Button>
         </View>      
       </CustomModal>
     </SafeAreaView>
@@ -115,6 +120,7 @@ const ScaleComponent: FC<ScaleComponentProps> = memo(({ value, color }) => {
             scale: {
                 width: `${value * 10}%`,
                 backgroundColor: color,
+                borderRadius: 10,
                 height: '100%',
                 borderWidth: 0
             },
@@ -142,7 +148,7 @@ const CustomModal: FC<CustomModalProps> = ({ show, children }) => {
   return (
     <>
     { show &&
-    <View style={{ position: 'absolute', width: '100%', height: '100%', justifyContent: 'flex-end', marginTop: insets.bottom + 72 }}>
+    <View style={{ position: 'absolute', width: '100%', height: '100%',  marginTop: Dimensions.get('screen').height - 150 - insets.bottom}}>
     <View style={styles.modal}>
       { children }
     </View>
@@ -158,7 +164,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgb(50, 50, 50)',
     paddingTop: 10,
     paddingBottom: 10,
-    minHeight: '75%'
+    minHeight: '80%'
   },
   appeal_text: {
     fontSize: 25,
